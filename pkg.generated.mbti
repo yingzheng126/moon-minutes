@@ -1,0 +1,60 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "yingzheng126/moon_minutes"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn parse_minutes(String) -> Minutes
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ActionItem {
+  title : String
+  owner : String?
+  due : String?
+  priority : Priority
+  done : Bool
+  source_line : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Minutes {
+  title : String?
+  date : String?
+  attendees : Array[String]
+  actions : Array[ActionItem]
+  decisions : Array[NoteItem]
+  risks : Array[NoteItem]
+}
+pub fn Minutes::completion_rate(Self) -> Double
+pub fn Minutes::done_actions(Self) -> Array[ActionItem]
+pub fn Minutes::due_within(Self, String, Int32) -> Array[ActionItem]
+pub fn Minutes::open_actions(Self) -> Array[ActionItem]
+pub fn Minutes::overdue_actions(Self, String) -> Array[ActionItem]
+pub fn Minutes::owner_workload(Self) -> Array[(String, Int32)]
+pub fn Minutes::render_markdown(Self) -> String
+pub fn Minutes::to_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NoteItem {
+  text : String
+  source_line : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Priority {
+  Low
+  Normal
+  High
+  Urgent
+}
+pub fn Priority::label(Self) -> String
+pub fn Priority::rank(Self) -> Int32
+
+// Type aliases
+
+// Traits

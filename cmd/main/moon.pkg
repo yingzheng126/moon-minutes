@@ -1,0 +1,5 @@
+import {
+  "yingzheng126/moon_minutes" @minutes,
+}
+
+pkgtype(kind: "executable")
